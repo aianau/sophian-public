@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Sophian Bank Return</title>
+    <style>
+      body { font-family: system-ui, -apple-system, sans-serif; max-width: 520px; margin: 4rem auto; padding: 0 1.25rem; line-height: 1.5; color: #111; }
+      h1 { font-size: 1.35rem; margin-bottom: 0.5rem; }
+      .actions { display: flex; flex-direction: column; gap: 0.75rem; margin: 1.5rem 0; }
+      a.btn { display: inline-block; padding: 0.75rem 1rem; border-radius: 8px; text-decoration: none; text-align: center; font-weight: 600; background: #14532d; color: #fff; }
+      a.btn.secondary { background: #e5e7eb; color: #111; }
+      pre { background: #f3f4f6; padding: 0.75rem; border-radius: 6px; overflow-x: auto; font-size: 0.85rem; }
+      .muted { color: #555; font-size: 0.9rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Return to Sophian</h1>
+    <p id="status" class="muted">Choose where to complete your bank connection. Nothing on this page is stored or sent anywhere.</p>
+    <div class="actions">
+      <a id="android" class="btn" href="#">Open in Sophian (Android)</a>
+      <a id="web" class="btn secondary" href="#">Open in Sophian Web (localhost:5180)</a>
+    </div>
+    <details>
+      <summary class="muted">Manual copy fallback</summary>
+      <pre id="raw"></pre>
+    </details>
+    <script>
+      const search = window.location.search || '';
+      const params = new URLSearchParams(search);
+      const androidLink = document.getElementById('android');
+      const webLink = document.getElementById('web');
+      const raw = document.getElementById('raw');
+      const status = document.getElementById('status');
+
+      androidLink.href = 'sophian://bank-return' + search;
+      webLink.href = 'http://localhost:5180/' + search;
+      raw.textContent = search || '(no query parameters)';
+
+      if (params.has('error')) {
+        status.textContent = 'The bank returned an error: ' + (params.get('error_description') || params.get('error'));
+      } else if (!params.has('code')) {
+        status.textContent = 'Waiting for a bank redirect. Open this page through Sophian Bank sync.';
+      }
+    </script>
+  </body>
+</html>
